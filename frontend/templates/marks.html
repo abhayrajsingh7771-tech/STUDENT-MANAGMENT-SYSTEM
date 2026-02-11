@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Academic Records</h2>
+        <p>Please enter your aggregates for the last 5 semesters.</p>
+        <form id="marksForm">
+            <input type="number" step="0.01" id="m1" placeholder="Semester 1 Marks" required max="100">
+            <input type="number" step="0.01" id="m2" placeholder="Semester 2 Marks" required max="100">
+            <input type="number" step="0.01" id="m3" placeholder="Semester 3 Marks" required max="100">
+            <input type="number" step="0.01" id="m4" placeholder="Semester 4 Marks" required max="100">
+            <input type="number" step="0.01" id="m5" placeholder="Semester 5 Marks" required max="100">
+            <button type="submit">Submit Records</button>
+        </form>
+    </div>
+    <script src="/static/script.js"></script>
+    <script>
+        document.getElementById('marksForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const data = {
+                sem1: document.getElementById('m1').value,
+                sem2: document.getElementById('m2').value,
+                sem3: document.getElementById('m3').value,
+                sem4: document.getElementById('m4').value,
+                sem5: document.getElementById('m5').value
+            };
+            const res = await postData('/api/submit-marks', data);
+            if(res.redirect) window.location.href = res.redirect;
+        };
+    </script>
+</body>
+</html>

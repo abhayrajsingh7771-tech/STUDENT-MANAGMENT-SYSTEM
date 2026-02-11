@@ -1,0 +1,114 @@
+/* sms/frontend/static/style.css */
+:root {
+    --primary: #c0392b; /* Deep Red */
+    --secondary: #e67e22; /* Carrot Orange */
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+    --white: #ffffff;
+    --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f7;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: var( --white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border-top: 5px solid var(--secondary);
+}
+
+.container.wide {
+    max-width: 900px;
+    text-align: left;
+}
+
+h2 { color: var(--primary); margin-bottom: 1.5rem; }
+h3 { color: var(--dark); }
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: opacity 0.3s;
+    margin-top: 10px;
+}
+
+button:hover { opacity: 0.9; }
+
+.switch-link {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--dark);
+}
+.switch-link a { color: var(--primary); text-decoration: none; font-weight: bold;}
+
+/* Dashboard Specifics */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.big-number {
+    font-size: 3rem;
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th { background-color: var(--primary); color: white; }
+.delete-btn { background: #e74c3c; width: auto; padding: 5px 10px; font-size: 0.8rem; }

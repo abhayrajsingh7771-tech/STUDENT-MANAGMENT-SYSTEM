@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container wide">
+        <div class="header">
+            <div>
+                <h2 style="margin:0;">Student Dashboard</h2>
+                <span id="studentName" style="font-size: 1.2rem; color: #7f8c8d;">Loading...</span>
+            </div>
+            <a href="/logout" style="color: var(--primary);">Logout</a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card">
+                <h3>Overall Average</h3>
+                <div class="big-number" id="avgScore">--%</div>
+                <p style="color: #7f8c8d;">Across 5 Semesters</p>
+                <hr>
+                <h4>Course</h4>
+                <p id="courseName" style="font-weight: bold;">--</p>
+            </div>
+            <div class="card">
+                <h3>Performance Trajectory</h3>
+                <canvas id="marksChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        window.onload = async () => {
+            const res = await fetch('/api/student-data');
+            const data = await res.json();
+            
+            if(data.error) {
+                window.location.href = '/';
+                return;
+            }
+
+            document.getElementById('studentName').innerText = data.name;
+            document.getElementById('courseName').innerText = data.course;
+            document.getElementById('avgScore').innerText = data.average + '%';
+            
+            renderChart(data.marks, data.batch_average);
+        };
+    </script>
+</body>
+</html>
